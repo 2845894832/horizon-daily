@@ -5,236 +5,203 @@ date: 2026-12-16
 lang: zh
 ---
 
-> 从 54 条内容中筛选出 9 条重要资讯。
+> 从 48 条内容中筛选出 7 条重要资讯。
 
 ---
 
 **AI 变现雷达**
-1. [Dedalus Machines 可休眠热扩容 VM](#item-ai-opportunity-1) ⭐️ 5.0/10
-2. [Gemini Decision 2 发布](#item-ai-opportunity-2) ⭐️ 5.0/10
-3. [Fly.io 发布 Sprites 2 沙箱](#item-ai-opportunity-3) ⭐️ 5.0/10
-4. [AMDA：AMD 上跑 CUDA](#item-ai-opportunity-4) ⭐️ 5.0/10
-5. [Harbor 评测框架与付费任务](#item-ai-opportunity-5) ⭐️ 5.0/10
-6. [OpenAI Skydive 实时电脑操作](#item-ai-opportunity-6) ⭐️ 5.0/10
-7. [Claude Code 上线语音对话](#item-ai-opportunity-7) ⭐️ 5.0/10
-8. [Gemini Mac 免费开放后台 Computer Use](#item-ai-opportunity-8) ⭐️ 5.0/10
-9. [字节发布 Seedance 2.6](#item-ai-opportunity-9) ⭐️ 5.0/10
+1. [Gemini Live 1 与 Duplex 1](#item-ai-opportunity-1) ⭐️ 5.0/10
+2. [Allstate 遭 AI 工具持续攻击](#item-ai-opportunity-2) ⭐️ 5.0/10
+3. [Fly Sprites 沙箱接入 Datasette Agent](#item-ai-opportunity-3) ⭐️ 5.0/10
+4. [谷歌发布 Gemini Decision 2 与 Lyria 4](#item-ai-opportunity-4) ⭐️ 5.0/10
+5. [Gemini Mac 免费开放后台 Computer Use](#item-ai-opportunity-5) ⭐️ 5.0/10
+6. [字节发布 Seedance 2.6](#item-ai-opportunity-6) ⭐️ 5.0/10
+7. [Codex 图形界面加自定义模型](#item-ai-opportunity-7) ⭐️ 5.0/10
 
 ---
 
 ## AI 变现雷达
 
 <a id="item-ai-opportunity-1"></a>
-### [Dedalus Machines 可休眠热扩容 VM](https://news.ycombinator.com/item?id=50905886) ⭐️ 5.0/10
+### [Gemini Live 1 与 Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) ⭐️ 5.0/10
 
-Dedalus Labs 发布 Dedalus Machines（DM）：一个带独立内核、root、Docker 和 /dev/kvm 的 VM，空闲时休眠、毫秒级唤醒，CPU、内存和存储可在运行中热扩容且无需重启。其底层是自研的 dedalusfs——一个 100% POSIX 兼容、直接以对象存储为后端、没有本地磁盘的文件系统，作者称团队为此投入了数月工程。产品已开放试用（dedaluslabs.ai），但定价、开源协议和客户规模均未在公开材料中披露。
+Google 发布 Gemini Live 1 与 Gemini Live Duplex 1 两个实时语音/多模态模型，并开放 API。据评论引用的官方说明，Duplex 1 可通过 WebRTC 和 WebSocket 的 Live Interactions API 调用，支持异步工具调用与 Google Search grounding，可在 AI Studio 中试用；Live 1 面向生产环境语音 agent，在 AI Studio 与 Gemini API 中提供。官方定价页与完整模型对比文档被提及，但本条材料未给出具体价格数字。
 
-hackernews · Hacker News Show HN · 12月15日 15:10
+hackernews · acossta · 12月16日 20:07 · [社区讨论](https://news.ycombinator.com/item?id=50925298)
 
-**「为什么是现在」** 作者把需求明确指向 agent 运行时：大量短生命周期、需要持久文件系统和真实内核的沙箱，而现有 Lambda 无 root、EC2 休眠唤醒要两分钟。时间窗口无法从现有材料判断——文中没有给出 agent 沙箱采购量、成本曲线或平台接口开放的具体变化。
+**「为什么是现在」** Google 于 2026 年 12 月 16 日发布 Gemini Live 1 与 Gemini Live Duplex 1，Duplex 1 支持边听边说的全双工音视频对话，并通过 WebRTC/WebSocket 的 Live Interactions API 提供异步工具调用与 Google Search grounding，生产语音 agent 可直接升级到 gemini-live-1。按 Google 价目表，Duplex 1 开放会话为每分钟 $0.09，约合 $5.40/小时，评论者估算实际运行约 $6/小时，并认为多数个人用例需要低于 $1/小时才成立。因此当前窗口更偏向低成本试用与原型验证（AI Studio 可直接试），规模化个人变现仍受成本约束，窗口长度无法从现有材料判断。
 
-**「能不能做成产品」** 个人开发者做不成同类产品：核心是自研的分布式文件系统加虚拟化层，作者自述耗费数月，且依赖对象存储的持久性与一致性工程，不是两三人短期能复制的。可行的间接方向是围绕 dedalusfs 这类“对象存储后端 POSIX 文件系统”做上层工具（备份、迁移、监控），但公开材料未说明 dedalusfs 是否对外单独提供，因此这条路径目前无法验证。
+**「能不能做成产品」** 可以做，但成本是主要限制。目标用户是需要在产品里加入实时语音交互的小团队，例如客服语音 agent、口语练习、实时语音助手。MVP 形态是：用 Live Interactions API 接 WebRTC，做一个浏览器内可对话的语音 agent，工具调用走异步接口，搜索 grounding 用于回答事实性问题。收费可按订阅或按分钟转售。个人或两三人团队估计数周可做出原型。但评论估算 Duplex 1 实际运行约 $6/小时，多数个人用例需要低于 $1/小时才成立，因此规模化前必须先验证单位成本能否压下来；Live 1 因带缓存，实际成本可能低于标价，但材料未给出验证数据。
 
-**「能不能接单」** 没有服务需求迹象。评论区只有产品反馈和价格质疑，未见企业采购、集成或培训需求；公开材料也未披露任何付费客户。
+**「能不能接单做服务」** 有服务需求的迹象，但证据有限。可能买家是已有语音产品、想把现有语音 agent 升级到 Live 1 的团队，交付物是 API 集成、WebRTC/WebSocket 接入、工具调用与搜索 grounding 的定制开发。需求来源目前只看到 HN 评论区有人在 AI Studio 试用并讨论成本，没有看到招聘岗位、社群提问或明确付费意向，因此不能判断这类需求现在有多大。
 
-**「钱在哪一边」** 公开材料未披露定价、收入或付费客户数。唯一的具体商业数据来自评论区一位用户：其工作负载在 DM 上约 400 美元/月，而他使用的 Scaleway 专用服务器为 20 美元/月——这是用户自述，不是官方定价，且该用户同时承认愿意为弹性功能支付一定溢价。
+**「钱在哪一边」** 官方定价方面，第三方汇总的 Gemini Live Duplex 1 价格为每百万输入 token $1.50、每百万输出 token $7.50，缓存读取 $0.075/百万 token（来源为第三方指南，非 Google 官方页面原文）。社区评论估算 Duplex 实际运行约 $6/小时，并认为多数个人用例需要低于 $1/小时才成立；这是评论者的估算，不是官方数据。公开材料未披露付费客户数、收入或具体采购方，Google 也未公布该模型的商业化数据。
 
-**「风险」** 价格竞争力存疑：若 400 美元/月量级的用户自述接近真实定价，个人和小团队客户大概率不会迁移。此外评论区指出 sandbox/VM 赛道已很拥挤、差异化不足，大厂若补齐“休眠+热扩容”原语，这个卖点会被直接覆盖。
+**「风险」** 最直接的风险是成本：评论估算 Duplex 1 约 $6/小时，若无法通过缓存或架构优化降到多数用例可承受的水平，个人开发者做出来的产品很难定价覆盖成本。其次是同质化：评论提到 OpenAI 一周前已推出类似的全双工音视频模型，语音 agent 基础设施正在快速商品化，差异化空间会被压缩。
 
-**「评论区实战信息」** 有用户质疑对象存储后端文件系统会成为长跑工作负载的瓶颈，并追问休眠触发条件（是否仅看低 CPU）和扩容时是否真的迁移到更强宿主机，作者未在可见评论中回答。另一位评论者认为分布式文件系统（优于 s3fuse）比 VM 本身更值得押注，并提到 Archill 是少数在做这件事的公司——这是观点，不是事实。
+**「评论区实战信息」** 有评论者表示已在 AI Studio 的 Live 页面实际试用，评价为“看起来不错”，但未给出具体指标。关于成本，有评论者根据定价页判断 Live 1 与 Gemini 4 Live 同价但带缓存、实际成本应下降，并估算 Duplex 1 实际运行约 $6/小时，认为需要低于 $1/小时才能打开多数人的实用场景——这是评论者的估算与判断，不是官方数据。另有评论者指出 OpenAI 一周前已发布类似的全双工音视频能力，认为同时处理多种数据类型并非独有。
 
-**标签**: `#云基础设施`, `#VM/沙箱`, `#分布式文件系统`, `#agent 运行时`, `#生态信息`
+<details><summary>参考链接</summary>
+<ul>
+<li>Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</li>
+<li>Gemini Live Duplex 1 Tops Voice Index, Costs $5.40 an Hour - FourWeekMBA</li>
+<li>Google’s Gemini Live Duplex 1 promises to listen while it talks · Digg</li>
+<li><a href="https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing">Gemini platform pricing | Google Cloud Gemini Live API Session Cost Calculator for Voice Agents Gemini Live Duplex 1 and Gemini Live 1 Guide: Full-Duplex ... Live voice API pricing: Gemini, Grok, and Nemotron — Duplex ... Gemini Live Duplex 1 API Pricing (Dec 2026): $1.50/$7.50 per ... Interactive Pricing Calculator | Gemini Live Gemini Live API Pricing 2026: Per-Minute Costs | Cekura</a></li>
+
+</ul>
+</details>
+
+**标签**: `#实时语音API`, `#多模态模型`, `#语音Agent`, `#成本敏感`, `#生态更新`
 
 ---
 
 <a id="item-ai-opportunity-2"></a>
-### [Gemini Decision 2 发布](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) ⭐️ 5.0/10
+### [Allstate 遭 AI 工具持续攻击](https://www.allstate.com/serviceupdate) ⭐️ 5.0/10
 
-Google 发布了一个名为 Gemini Decision 2 的决策模型，官方博客链接指向 artificialanalysis.ai 的评测页面。Hacker News 上该帖获得 346 分、101 条评论，讨论集中在模型在长尾任务上的表现。公开材料未披露该模型的定价、开源协议或能力边界的具体参数，社区评论提到其成本约为 gemini-2.5-flash-lite 的两倍。
+Allstate 在其服务更新页面披露公司遭到 AI 工具几乎持续不断的攻击，并称已为受影响客户逆转滞纳金、恢复过期保单。该页面未给出攻击规模、持续时间、攻击者身份或损失金额，也没有第三方独立核实。Hacker News 上该帖获得 349 分、279 条评论，讨论集中在“所有公司都在遭遇同类攻击”这一判断上。
 
-hackernews · ravenical · 12月15日 22:07 · [社区讨论](https://news.ycombinator.com/item?id=50911482)
+hackernews · deroe · 12月16日 16:22 · [社区讨论](https://news.ycombinator.com/item?id=50921788)
 
-**「为什么是现在」** 评论者指出，决策模型需要寻找“决策模型形状的问题”才能发挥价值，而此前同类模型（评论中推测为 Qwen 3.5 的 Jev）在分布外任务上表现不佳。Google 新模型在硬币年份/类型识别等任务上达到约 93% 准确率，说明这类细分任务的能力门槛刚被跨过。时间窗口无法从现有材料判断。
+**「为什么是现在」** 评论者 ok\_major\_9889 称其所在公司同时服务小型零售商和大型企业，观察到机器人已能在不少场景绕过 Cloudflare 企业边缘防护，漏洞被发现和利用的速度在加快；这是匿名社区说法，无独立证据。Allstate 的公开披露本身说明大型企业已开始把这类攻击当作需要对外说明的运营事件，但时间窗口无法从现有材料判断。
 
-**「产品机会」** 目标用户是拥有长尾分类/判定需求的个人或小团队，例如拉丁语语法格判定、硬币年份与类型识别等。MVP 可以是一个垂直工具：用户上传图片或文本，模型输出结构化判定结果，按次或按月订阅收费。个人开发者可在数周内做出原型，但付费意愿与获客路径均未验证，且模型调用成本约为 gemini-2.5-flash-lite 的两倍，需先测算单次成本能否覆盖定价。
+**「产品机会」** 直接做企业级运行时 AI 防御产品做不成：付费方是大型企业的安全预算，采购需要合规资质、SOC 类认证和长期信任，个人或两三人团队无法进入。可考虑的窄切口是面向中小站点和独立开发者的轻量防护，例如基于日志的异常流量识别、针对 AI 爬虫和撞库的规则包、Cloudflare 之外的边缘拦截脚本，MVP 形态是接入现有 CDN 或反向代理的插件加告警，按月订阅收费，两三人约一到两个月可出可用版本。但评论中“绕过 Cloudflare 企业边缘”的说法未经证实，该切口的需求强度无法从现有材料确认。
 
-**「服务机会」** 评论中出现的需求来自个人项目（拉丁语有声书网站的语法标注、硬币识别数据集），属于个人开发者自用场景，未见企业或团队采购迹象。可交付的服务形式可能是帮客户把现有判定流程接入该模型并做准确率调优，但这类需求目前只出现在评论区，没有招聘或社群提问等外部信号。
+**「服务机会」** 现有材料中没有出现具体的服务采购迹象：没有招聘信息、没有客户询价、没有社群里的求助帖。评论者 ok\_major\_9889 提到其公司同时服务小零售商和大企业，说明这类安全咨询与部署服务确实存在买方，但这是单一匿名说法，无法据此判断需求规模或交付物形态。
 
-**「钱在哪一边」** 公开材料未披露具体商业数据：没有定价页、付费客户数或收入信息。唯一可参考的成本信号来自评论者实测，称该模型成本约为 gemini-2.5-flash-lite 的两倍，且另一位评论者认为“价格是 Jev 的两倍多，很难卖”。
+**「钱在哪一边」** 公开材料未披露具体商业数据：Allstate 未公布攻击造成的损失金额，也没有相关安全产品的定价、合同规模或付费客户数。可确认的只有社区热度指标（349 分、279 条评论），它反映关注度，不反映付费意愿。
 
-**「风险」** 评论者指出决策类管线多为一次性快速任务，而非持续使用的场景，这限制了订阅制产品的留存。此外模型调用成本高于同类低价模型，若 Google 后续调整价格或推出免费功能覆盖，垂直工具的利润空间会被压缩。
+**「风险」** Cloudflare 等边缘厂商已把机器人管理和运行时防护做成标准功能，个人开发者的轻量防护很容易被免费或低价功能覆盖。此外，评论中关于绕过企业边缘防护的说法缺乏独立证据，若实际攻击面集中在大型企业自有基础设施，面向中小站点的产品就找不到对应需求。
 
-**「社区讨论」** 有评论者实测硬币年份/类型识别，在 130 个候选年份中让模型指派一个，得到约 93% 准确率，但承认可能用法有误；另一位评论者正在用模型做拉丁语语法格判定（如区分工具夺格、方式夺格等），并建有基准测试。这些是个人使用经验，不代表付费需求。
+**「社区讨论」** 多数评论认为 Allstate 只是比同行更坦诚，cmiles8 称所有大公司都在遭遇同样的事。jubilanti 提出质疑：公网 IP 被机器人持续扫描攻击已持续数十年，这次成为新闻只是因为贴上了 AI 标签。ok\_major\_9889 给出了具体的实战观察（机器人绕过 Cloudflare 企业边缘、漏洞被动态发现并利用），并预测 2027 年企业会普遍采购运行时动态 AI 防御，但这是个人预测而非事实。
 
-**标签**: `#模型发布`, `#决策模型`, `#垂直应用机会`, `#付费意愿未验证`, `#生态信息`
+**标签**: `#AI安全`, `#企业级需求`, `#运行时防御`, `#生态信息`, `#付费方不明确`
 
 ---
 
 <a id="item-ai-opportunity-3"></a>
-### [Fly.io 发布 Sprites 2 沙箱](https://docs.fly.io/sprites/sprites-2/overview) ⭐️ 5.0/10
+### [Fly Sprites 沙箱接入 Datasette Agent](https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/) ⭐️ 5.0/10
 
-Fly.io 于 2026 年 12 月 15 日发布 Sprites 2.0，这是其托管沙箱产品的升级版。据 Fly.io 团队成员 chrismccord 在评论区列出的能力，包括 fork、自定义镜像、SSH 支持（可 git push、scp、rsync）、sprite 之间的内部网络、从持久检查点 fork 到临时磁盘、TCP 服务与唤醒、cron 自动化，以及细粒度连接 Fly 组织内的机器和 Postgres。同日，Simon Willison 发布了 datasette-agent-sandbox-sprites 插件，作为其计划中的通用沙箱抽象的第一个后端。公开材料未披露定价、开源协议或用户量。
+Fly.io 于 2026 年 12 月 15 日发布 Sprites 2.0，这是其沙箱产品的升级版；同日 Simon Willison 发布视频，演示新插件 datasette-agent-sandbox-sprites，为 Datasette Agent 增加沙箱代码执行能力，用于导入任意数据、执行 SQL 无法表达的数据清洗。该插件是他计划中的通用 datasette-agent-sandbox 抽象的第一个后端。作者声明过去曾受 Fly.io 赞助，但本次视频未获报酬。公开材料未披露 Sprites 2.0 的定价、开源协议或能力边界细节。
 
-hackernews · tosh · 12月15日 16:32 · [社区讨论](https://news.ycombinator.com/item?id=50906969)
+rss · Simon Willison · 12月15日 23:54
 
-**「为什么是现在」** coding agent 需要能执行代码、跑依赖服务、预览改动的隔离环境，而 Sprites 2 把 fork、自定义镜像、SSH 和内部网络这些原本要自己搭的能力做成了托管服务。评论区有设计合作伙伴称其已作为 coding agent 的后端用于真实客户项目，另有用户称用 beta 版做了按 GitHub issue 触发 sprite 并提 PR 的编排器。时间窗口无法从现有材料判断。
+**「为什么是现在」** Fly.io 于 12 月 15 日发布 Sprites 2.0，作者同一天放出 datasette-agent-sandbox-sprites 插件，这是其计划中的通用 datasette-agent-sandbox 抽象的第一个后端。也就是说，Agent 沙箱执行这一层刚有可用的托管后端和现成插件，个人开发者接入的门槛此刻最低。但窗口能持续多久无法从现有材料判断：Sprites 2.0 的访问方式与限额细节在官方文档中，材料未给出价格或免费额度，也没有任何付费需求出现的迹象。
 
-**「能不能做成产品」** 可以做，但更适合做薄层编排而不是沙箱本身。目标用户是已经在用 coding agent、但缺隔离执行环境的小团队：他们需要按仓库预构建镜像、按 issue 或 PR 触发 agent 运行、把结果回写到 GitHub。MVP 可以是一个 GitHub App 加一个编排服务，调用 Sprites 的 fork 和 cron 能力，按仓库维护预烘焙镜像，触发时起 sprite、跑 agent、开 PR。收费可按运行次数或席位订阅。两三人小团队估计数周到一两个月能做出可用版本。卡点在于沙箱本身由 Fly.io 提供，产品价值取决于编排和集成做得比用户自己写脚本好多少。
+**「能不能做成产品」** 目标用户是使用 Datasette Agent 或类似 SQLite 数据分析 Agent 的开发者与数据团队，麻烦在于让 Agent 安全执行任意 Python 代码而不污染宿主环境。MVP 可以是一个通用沙箱抽象层加多个后端适配器（Fly Sprites、本地容器、其他云沙箱），按后端切换；个人开发者一两周可做出插件原型，因为依赖 Fly.io 沙箱 API 和 Datasette 插件机制，无需自建算力或资质。收费方式可考虑开源插件加托管版订阅，或按沙箱调用量计费，但公开材料没有任何付费验证，是否有人愿意为此付钱目前无法判断。
 
-**「能不能接单」** 有服务需求的迹象但很弱。评论区一位 dev shop 的设计合作伙伴提到他们有内部团队级 agentic 开发平台，把 Sprites 2 当作预置环境的后端，说明这类团队会为集成和部署付费。可交付的是：帮客户把现有 coding agent 接到 Sprites、预构建镜像、配置内部网络和权限。需求来源目前只看到 HN 评论和 Simon Willison 的插件演示，没有招聘或社群提问的直接证据。
+**「能不能接单做服务」** 潜在客户是需要在内部数据分析流程中安全运行 Agent 生成代码的团队，交付物可能是沙箱接入部署、Datasette 插件定制或数据清洗流程搭建。但现有材料只有作者个人演示，没有评论区、招聘或社群提问等需求迹象，无法确认这类服务需求现在存在。
 
-**「钱在哪一边」** 公开材料未披露 Sprites 2 的定价、收入或付费客户数。可确认的只有：Fly.io 曾赞助 Simon Willison 的工作（他本人声明本次视频未获报酬），以及一家 dev shop 作为设计合作伙伴提前试用。评论区有用户提到 Fly.io 曾取消 5 美元免费额度后又恢复，属于对平台商业政策的抱怨，不是 Sprites 2 的商业数据。
+**「钱在哪一边」** 公开材料未披露具体商业数据：原文只是作者对 Sprites 2.0 与 datasette-agent-sandbox-sprites 插件的演示，没有付费客户、定价或收入信息，作者也声明本次未获 Fly.io 报酬。外部材料显示 Fly.io 把 Sprites 定位为面向 Agent 的 Linux 沙箱并按沙箱计费，第三方对比文章也在比较 E2B、Modal、Sprites 的沙箱价格，说明这一层已有厂商在卖算力，但 Datasette 插件本身没有可见的付费方。
 
-**「风险」** 沙箱是 Fly.io 的托管产品，定价和政策由平台单方面决定，评论区已有用户因免费额度变动而迁走；如果 Fly.io 自己推出面向 coding agent 的编排功能，薄层产品的空间会被压缩。
+**「风险」** 该机会高度依赖 Fly.io Sprites 的 API 与定价政策，若 Sprites 涨价、限制调用或大厂在 Agent 平台内免费提供沙箱执行，插件价值会被压缩；同时 Datasette Agent 本身用户规模有限，插件生态的付费意愿未经验证。
 
-**「评论区实战信息」** 一位用户称用 beta 版为每个仓库构建镜像，给 GitHub issue 打上“claude”标签就起 sprite 执行并提 PR，还用 sprite 替代 GitHub Actions runner，理由是预烘焙镜像更快更便宜（属个人经验，未给数据）。另一位设计合作伙伴称 Sprites 2 可作为预置环境的后端直接替换。也有用户对 Fly.io 的历史稳定性和免费额度政策表示不信任。
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/">Using Fly Sprites as a sandboxed code execution environment ...</a></li>
+<li><a href="https://fly.io/sprites/">Sprites by Fly.io | Linux computers for agents</a></li>
+<li><a href="https://docs.fly.io/sprites/sprites-2/overview">Sprites 2 overview - Fly.io</a></li>
+<li><a href="https://fly.io/sprites/">Sprites by Fly . io | Linux computers for agents</a></li>
+<li><a href="https://northflank.com/blog/e2b-vs-modal-vs-fly-io-sprites">E2B vs Modal vs Fly . io Sprites for AI code execution sandboxes</a></li>
+<li><a href="https://cloudpylon.com/sandboxes/compare/exedev-vs-sprites">exe.dev vs Fly . io Sprites sandbox pricing · Cloudpylon</a></li>
 
-**标签**: `#AI 基础设施`, `#沙箱环境`, `#coding agent`, `#生态更新`, `#托管服务`
+</ul>
+</details>
+
+**标签**: `#AI Agent 沙箱`, `#Datasette 生态`, `#工具更新`, `#插件开发`, `#变现路径不清晰`
 
 ---
 
 <a id="item-ai-opportunity-4"></a>
-### [AMDA：AMD 上跑 CUDA](https://github.com/cleett/amda) ⭐️ 5.0/10
+### [谷歌发布 Gemini Decision 2 与 Lyria 4](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2) ⭐️ 5.0/10
 
-AMDA 是开发者 cleett 在 GitHub 上发布的 Show HN 项目，定位为用纯 Rust 实现、体积约 10 MB 的轻量兼容层，目标是在 AMD GPU 上直接运行 CUDA 二进制而无需 ROCm。项目处于刚公开的开源阶段，HN 帖子获得 151 分、35 条评论，但公开材料未披露许可证、支持的 CUDA 版本、已验证的 AMD 硬件型号或性能数据。
+谷歌发布决策模型 Gemini Decision 2 和音乐模型 Lyria 4。Gemini Decision 2 主打多模态长文本批量评估，在 Artificial Analysis 决策指数上从 66 分升至 79 分，API 端到端延迟 120–170 毫秒，单次请求可对同一份材料评估数百个问题，共享输入只计费一次，输入仍为每百万 Token 0.10 美元、输出免费。Lyria 4 支持按时间轴规划速度、配器和歌词，生成 45 秒至 5 分钟、48 kHz 采样率的歌曲，并可用对话指令改写歌词、替换乐器、保留原唱重编伴奏，或把 15 秒哼唱扩展成完整歌曲。两者均为已发布的模型能力更新，公开材料未披露付费客户、收入或定价之外的商业数据。
 
-hackernews · Hacker News Show HN · 12月15日 15:21 · [社区讨论](https://news.ycombinator.com/item?id=50906026)
+telegram · zaihuapd · 12月16日 05:08
 
-**「为什么是现在」** AMDA 刚在 12 月 15 日以 Show HN 形式发布，作者自述为从零编写的 clean-room CUDA 兼容栈，纯 std-only Rust、不依赖 ROCm 用户态库和 nvcc，直接操作 Linux /dev/kfd 与 64 字节 HSA AQL 队列（tool-1-1、tool-1-2）。目前它仍处于早期开源项目阶段，公开材料未披露版本号、开源协议、发布节奏或任何付费方，因此时间窗口无法从现有材料判断；能确认的只是 HN 上 151 分、35 条评论带来的开发者关注，以及评论中有人表示愿意提交硬件报告。
+**「为什么是现在」** Gemini Decision 2 把批量评估的输入成本压到每百万 Token 0.10 美元且共享输入只计一次，同时把延迟降到 120–170 毫秒，这让过去因成本或响应速度不划算的“一份材料问几百个问题”的评估流程变得可跑。Lyria 4 的局部编辑和哼唱扩写则把音乐生成从“整首重来”变成可迭代的编辑流程。时间窗口无法从现有材料判断，因为材料未给出竞品价格对比或客户采购信号。
 
-**「产品化判断」** 目标用户是手里有 AMD GPU、但依赖 CUDA 生态（PyTorch、推理框架、自研 CUDA 算子）的个人开发者和中小团队，麻烦在于迁移到 ROCm 成本高、兼容性不确定。MVP 可以是一个带硬件兼容性检测和“一键运行”的 CLI/容器镜像，按机器或按月订阅收费，或做成面向特定框架（如 PyTorch 推理）的预配置发行版。但个人或两三人团队短期内做不成可靠产品：需要覆盖大量 CUDA 算子与框架兼容性、多代 AMD 硬件测试矩阵和长期维护，且已有 ZLUDA 等方案竞争；更现实的路径是先做兼容性测试报告和特定场景的封装工具，而不是通用兼容层本身。
+**「能不能做成产品」** 可以做，但需要先找到愿意付费的具体场景。目标用户是内容审核团队、招投标/合同审阅团队、客服质检团队，以及需要批量打分的评测团队；他们的问题是同一份长材料要回答几十到几百个判断问题，人工慢、按问题逐次调用模型贵。MVP 可以是一个“上传材料 + 问题清单 → 批量输出结构化判断结果”的网页工具，底层用 Gemini Decision 2 的单请求多问题与共享输入计费，按评估份数或问题数订阅收费。个人或两三人团队估计数周可做出可用版本，但准确率是否够用需要自己用真实材料验证。Lyria 4 方向可做面向短视频/播客创作者的“哼唱成歌 + 局部改词改伴奏”编辑器，按生成次数或订阅收费，但音乐生成赛道同质化严重，且材料未说明 API 价格与商用授权条款，这两点会直接决定能否收费。
 
-**「服务与接单」** 目前没有明确的付费服务需求迹象。评论区只有开发者表示愿意提交硬件报告、询问与 ZLUDA 的对比和线程模型差异，属于技术兴趣而非采购信号。可观察的潜在服务是面向已有 AMD 卡的小团队做“CUDA 工作负载迁移评估与兼容性测试”，交付物为测试报告和适配建议，但需求来源尚未在公开材料中出现。
+**「能不能接单做服务」** 有间接的服务需求迹象，但材料本身没有给出客户来源。可接的单是帮企业把现有审核/质检/评估流程接到 Gemini Decision 2 上：交付物包括 API 集成、问题清单设计与提示词调优、批量评估脚本、成本与延迟压测报告。这类需求通常来自已有内容审核或客服质检系统的团队，但现有材料未提供招聘、社群提问或评论区线索，无法确认需求规模。Lyria 4 方向的服务需求（如帮品牌做定制配乐）在材料中没有任何证据。
 
-**「钱在哪一边」** 公开材料未披露 AMDA 的定价、收入、付费客户数或融资信息，项目本身是 Show HN 发布，没有商业数据。可对照的同类方案 ZLUDA 目前被描述为 alpha 质量、已确认可运行 Geekbench、Blender、LAMMPS、NAMD 等一批原生 CUDA 应用，但同样没有公开的付费或收入数据。外部材料提到 Meta 在 2026 年 2 月承诺将 AMD Instinct MI450 用于生产级 LLM 工作负载，这属于 AMD 硬件侧的采购信号，不能直接证明 CUDA 兼容层本身有人付费。
+**「钱在哪一边」** 公开材料只披露了 Gemini Decision 2 的 API 定价：每百万输入 Token 0.10 美元、输出免费，以及 Artificial Analysis 决策指数 66→79 的分数变化；这些是厂商与第三方评测数据，不是付费证据。Lyria 4 的价格、商用授权和付费客户均未披露。材料中没有收入、融资、客户数或招聘岗位信息，因此无法判断钱在哪一边。
 
-**「主要风险」** 最大风险是 AMD 官方工具链或驱动更新直接覆盖这一需求，以及 ZLUDA 等既有兼容层在成熟度和社区上形成先发优势；此外 CUDA 版本迭代快，兼容层需要持续跟进，个人维护者容易断更。
+**「风险」** 评估类工具的核心风险是准确率：79 分的决策指数是通用基准，落到具体审核或合同场景是否够用需要自测，误判成本由客户承担。Lyria 4 方向的风险是音乐生成赛道拥挤、平台自带生成功能可能免费覆盖，且材料未说明商用授权，直接影响能否向客户收费。
 
-**「评论区信息」** 评论以技术讨论为主：有人表示会提交自己 AMD GPU 的硬件报告，有人追问它如何处理 CUDA 的 Thread/Block/Grid/Warp 与 AMD Wavefront 的差异，也有人直接问与 ZLUDA 相比如何。这些是提问和意愿表达，不是已验证的稳定性或性能结论；帖子本身未给出基准测试数据。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://news.ycombinator.com/item?id=50906026">Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm ...</a></li>
-<li><a href="https://book.st-hakky.com/en/news/amda-cuda-binary-amd-gpu-no-rocm">AMDA: Pure Rust Runtime Runs CUDA Binaries on AMD GPUs</a></li>
-<li><a href="https://github.com/vosen/ZLUDA">GitHub - vosen/ZLUDA: CUDA on non-NVIDIA GPUs GitHub - lomarb/ZLUDA-AMD: CUDA on AMD GPUs ZLUDA 6: Running CUDA on AMD GPUs Is Now a Hobby Project AMD Windows Gets CUDA via ZLUDA: What Works in 2026 Run CUDA Apps on an AMD GPU in Windows: A Practical ZLUDA ... Can Radeon GPUs Run CUDA Binaries? ZLUDA and ROCm Explained</a></li>
-
-</ul>
-</details>
-
-**标签**: `#GPU兼容层`, `#CUDA-on-AMD`, `#开源工具`, `#开发者基础设施`, `#变现路径不清晰`
+**标签**: `#模型发布`, `#API定价`, `#批量评估`, `#音乐生成`, `#生态信息`
 
 ---
 
 <a id="item-ai-opportunity-5"></a>
-### [Harbor 评测框架与付费任务](https://latent.space/p/harbor/) ⭐️ 5.0/10
+### [Gemini Mac 免费开放后台 Computer Use](https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/) ⭐️ 5.0/10
 
-Harbor 是 Manifest 公司（由 Terminal-Bench 团队创立）推出的 AI agent 评测框架，配套的 Harbor Hub 已向所有人开放。Manifest 宣布完成 6000 万美元种子轮融资，联合创始人 Alex Shaw 在访谈中称 Harbor 每周处理 500 万亿 token，发布时估计已超过 600 万亿。Harbor 的任务由沙箱、agent 执行和 verifier 判定组成，支持并行运行数百个隔离试验。
+Google 为 Mac 和 Windows 版 Gemini 应用推出四项免费更新，其中 Mac 端 Computer Use 向免费账户开放，可在后台填写网页表单、比较运费报价或编辑照片，同时屏幕和鼠标仍可正常使用。Gemini 还能连接 Apple Mail、Notes、Calendar 等应用，并把笔记、CSV 或文件夹转为文档、演示文稿和网页应用。Windows 端新增 Alt+G 迷你聊天和共享窗口功能；文件夹访问在部分区域受限，Computer Use 英文版仅限美国、印度、日本、韩国。
 
-rss · Latent Space · 12月15日 21:51
+telegram · zaihuapd · 12月16日 05:43
 
-**「为什么是现在」** Harbor Hub 刚开放，Manifest 刚完成融资，大学实验室和前沿实验室开始用同一套工具自建 benchmark，这降低了个人参与评测任务的门槛。但访谈没有给出付费方、获客渠道或平台抽成规则，时间窗口无法从现有材料判断。
+**「为什么是现在」** 桌面自动化能力从付费/内测扩散到免费账户，意味着普通 Mac 用户第一次可以零成本让 AI 在后台操作网页表单和本地应用。但材料未披露该能力此前是否收费、免费开放的持续时长，时间窗口无法从现有材料判断。
 
-**「产品角度」** 目标用户是自建 benchmark 的大学实验室、需要选型模型的团队，以及想验证 agent 能力的开发者。具体麻烦是写一个高质量 eval 任务成本高、容易漏掉 reward hacking，且难以比较不同模型的运行结果。MVP 可以是 Harbor 任务模板库加自动 verifier 检查工具，或按领域打包的评测任务集，收费方式可尝试订阅或按任务包买断。个人或两三人小团队能低成本上手 Harbor，但能否稳定变现取决于付费方是否愿意为任务本身付钱，现有材料未披露。
+**「产品机会」** 直接做产品不成立：核心能力由 Google 免费提供，个人开发者无法在 Gemini 之上收费。间接机会是围绕“后台填表、比价、文档生成”做垂直工作流模板或本地集成脚本，目标用户是频繁处理报价单、表单、笔记转文档的小团队或个人。MVP 可以是一套针对特定场景（如物流运费比价、报价单生成）的提示词+操作流程包，或一个把 Gemini 输出接到本地表格/文档的轻量脚本，收费方式为一次性买断或订阅。两三人小团队约 1-2 周可做出原型，但分发依赖用户主动安装，且能力边界受 Google 更新影响。
 
-**「服务角度」** 可能客户是需要定制评测任务的企业团队和大学实验室，交付物包括 Harbor 任务编写、verifier 设计、reward hacking 检查、评测结果解读和培训。需求迹象来自访谈中提到的大学实验室自建 benchmark、Harbor Hub 任务分享，以及 Manifest 的招聘章节，但没有具体客户名单或付费案例。
+**「服务机会」** 可能有小规模服务需求：帮中小企业或个体户配置 Gemini 桌面端连接 Apple Mail/Notes/Calendar、搭建“笔记/CSV 转文档”的固定流程，交付物是部署配置和操作培训。但材料中没有出现招聘、社群提问或客户询价等需求迹象，这类需求目前只能推测，不能当作已验证的市场。
 
-**「钱在哪一边」** Manifest 官方宣布 6000 万美元种子轮融资，Harbor Hub 已开放。访谈中 Harbor Index 贡献者 Xiangning Lin 估算单个高质量 eval 任务价值 3000 至 1 万美元，但这是个人估算，不是成交价格。付费方是谁、平台是否抽成、个人如何获客，公开材料未披露。
+**「钱在哪一边」** 公开材料未披露具体商业数据：没有定价、收入、付费客户数或分成政策。唯一可确认的商业事实是 Google 将这项能力免费开放，即 Google 侧不直接向这部分用户收费，个人开发者的收费空间只能来自附加服务或垂直封装。
 
-**「风险」** Manifest 或大厂可能把高质量评测任务和 Hub 功能免费化，压缩个人任务作者的收费空间；访谈中 3000 至 1 万美元的估算缺乏独立成交证据，若付费方主要是实验室或大公司，个人获客会很难。
+**「风险」** 最大风险是 Google 继续把更多场景做成免费内置功能，压缩第三方封装空间；其次是 Computer Use 的区域限制（英文版仅限美印日韩）和文件夹访问的区域限制，会让面向全球用户的产品出现可用性不一致。
 
-**标签**: `#AI agent evals`, `#Harbor`, `#生态信息`, `#付费市场待验证`, `#个人开发者`
+**标签**: `#生态更新`, `#桌面自动化`, `#Computer Use`, `#Google Gemini`, `#间接机会`
 
 ---
 
 <a id="item-ai-opportunity-6"></a>
-### [OpenAI Skydive 实时电脑操作](https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/) ⭐️ 5.0/10
+### [字节发布 Seedance 2.6](https://mp.weixin.qq.com/s/KNI7nlQ8jEwN5Q1_qqXcXA) ⭐️ 5.0/10
 
-OpenAI 于 12 月 14 日发布 Skydive，一个在 Mac 上通过语音或文字实时操作电脑的 ChatGPT/Codex 模式。它把整个桌面作为连续视频流输入模型，语音直接作为音频 token 进入模型，模型边看边操作，而不是每步截图后再行动。OpenAI 官方称响应速度比旧版 computer use 快 17 倍（Default）到 26 倍（Fastest），OSWorld 2.1 上单任务从约 11 分钟降到约 2 分钟、准确率相近。目前仅支持 macOS，面向 EEA、英国、瑞士以外的 ChatGPT Pro 用户及全球 Business Premium 用户，Windows 和受限地区“即将推出”。
+字节跳动旗下火山引擎在 2026 火山引擎原动力大会上发布视频生成模型 Seedance 2.6，提供旗舰版和 Flash 版两个版本，官方称其为“能力覆盖最全面、表现最均衡”的新一代 SOTA 视频生成模型。API 将于近期上线，目前尚未开放接入；火山引擎同时透露 Seedance 3.0 即将上线。公开材料未披露定价、开源协议、能力边界的具体参数或任何商业数据。
 
-rss · Latent Space · 12月15日 07:03
+telegram · zaihuapd · 12月16日 06:28
 
-**「为什么是现在」** 过去 computer use 的主要瓶颈是“截图—推理—行动—再截图”的循环太慢，Skydive 用连续桌面视频流和语音输入把延迟压到可实时打断的程度，使“边说话边操作”从演示变成可用交互。但这是 OpenAI 平台侧的能力更新，个人开发者无法复制其模型与流式基础设施；窗口期取决于 OpenAI 何时开放 API 或第三方集成入口，现有材料未披露相关计划。
+**「为什么是现在」** 现有材料只说明模型已发布、API 尚未上线，没有给出成本、定价或客户采购方面的变化，因此时间窗口无法从现有材料判断。更关键的是，个人开发者此刻还无法接入验证，真正的评估起点是 API 上线之后。
 
-**「能不能做成产品」** 直接复制 Skydive 做不成，卡在模型能力、实时音视频流基础设施和 macOS 系统级权限，个人或小团队没有对等资源。可做的外围方向是：面向无障碍用户（如无法使用键盘的人群）的语音操作工作流模板与培训，或面向开发者的 Codex 桌面端任务脚本/提示词包。MVP 可以是针对特定软件（如 Premiere、云控制台）的语音操作指令集与操作手册，收费方式为一次性买断或小额订阅。但 Skydive 目前仅限 Pro/Business 订阅用户且仅 macOS，外围产品的付费意愿在公开材料中没有任何证据，能否成立需要先验证。
+**「能不能做成产品」** 现阶段做不成可验证的产品：API 未上线，定价未知，旗舰版与 Flash 版的能力差异和单条视频成本都无从测算，MVP 无法设计。等 API 上线后，可能的方向是面向中小商家或内容团队的批量短视频生成工具（按量或订阅收费），但这条路径高度依赖火山引擎的定价与配额政策，且要面对同类视频生成模型的同质化竞争。个人或两三人团队能否做出来，取决于上线后的价格与限流条件，目前无法判断。
 
-**「能不能接单或做服务」** 公开材料中没有出现企业采购、集成需求或招聘信号，也没有客户在评论区询价。唯一可观察的需求线索是 OpenAI 官方转发的无障碍演示（Steve Way 用语音在 Premiere 中剪辑视频），这暗示无障碍场景可能有真实用户，但属于厂商宣传素材，不是付费需求证据。现阶段没有可靠的服务接单迹象。
+**「能不能接单做服务」** 没有服务需求迹象。材料中没有出现客户咨询、招聘岗位或社群提问，API 也未开放，无法交付部署或集成类服务。若后续有企业想接入火山引擎视频生成能力，可能产生集成与调优需求，但这属于推测，当前无证据支持。
 
-**「钱在哪一边」** 公开材料未披露 Skydive 的独立定价、收入或付费客户数；它作为 ChatGPT Pro 和 Business Premium 订阅内的功能提供，没有单独收费信息。可确认的商业事实只有订阅门槛：Pro 用户（部分区域）和 Business Premium 用户可用。OpenAI 官方帖约 86.6K 互动、无障碍演示视频 8.7K 互动，属于热度指标而非收入证据。
+**「钱在哪一边」** 公开材料未披露具体商业数据：没有定价、付费客户数、收入或融资信息，官方“SOTA”定位属于厂商宣传，不构成商业证据。唯一可确认的商业信号是火山引擎将提供旗舰版与 Flash 版两档 API，暗示存在按能力分层的定价意图，但具体价格未知。
 
-**「风险」** 最大风险是平台覆盖：Skydive 本身是 OpenAI 官方功能，任何围绕它做的外围工具都可能被官方后续更新直接吸收；同时它目前仅限 macOS 和特定订阅层级，地区与平台限制会压缩可服务用户范围。
+**「风险」** Seedance 3.0 已宣布即将上线，2.6 的窗口期可能很短，基于 2.6 做的产品面临版本快速迭代带来的迁移成本。此外 API 定价与配额政策未公布，若按量价格偏高或限流严格，个人开发者的成本结构会直接失效。
 
-**标签**: `#OpenAI`, `#computer-use`, `#agent`, `#生态更新`, `#无付费证据`
+**标签**: `#视频生成`, `#模型发布`, `#API生态`, `#火山引擎`, `#间接机会`
 
 ---
 
 <a id="item-ai-opportunity-7"></a>
-### [Claude Code 上线语音对话](https://claude.com/changelog/voice-conversations-in-claude-code) ⭐️ 5.0/10
+### [Codex 图形界面加自定义模型](https://learn.chatgpt.com/docs/config-file/config-advanced#custom-model-providers) ⭐️ 5.0/10
 
-Anthropic 在 12 月 15 日的官方更新日志中宣布，Claude Code 网页版和桌面版支持与 Claude 语音对话：会话中点击“Talk to Claude”即可开始，Claude 会保持对话、按指令执行并汇报进展，云端和本地会话均可用。该功能目前以 Beta 形式向 Pro、Max、Ultra 和 Team 套餐用户开放。官方演示中，Claude 汇报已修好 cart.ts 的优惠券计算、测试全部通过，用户追问确认 API 未变后让它提交代码并发起 PR。
+OpenAI 的 Codex 在新版中提供了官方图形界面，用于添加自定义模型，相关说明位于其配置文档的“自定义模型提供方”章节。该功能属于工具生态更新，来源为 Telegram 频道转发，未披露版本号、发布时间、支持范围或是否面向全部用户。
 
-telegram · zaihuapd · 12月16日 02:45
+telegram · zaihuapd · 12月16日 08:11
 
-**「为什么是现在」** 这是 Anthropic 对自家订阅产品的一次能力更新，材料中没有给出成本下降、平台开放接口或客户采购等外部变化，因此时间窗口无法从现有材料判断。对个人开发者而言，它更像一个可参考的交互形态，而不是一个刚打开的窗口。
+**「为什么是现在」** 此前接入自定义模型需要手改 ~/.codex/config.toml 里的 model\_provider 和 \[model\_providers.\*\] 配置块，10 月已有第三方教程专门讲这套写法；现在官方把同一能力搬进图形界面，配置门槛下降，做多模型接入、代理配置类工具的人可以少写一层引导。但这条更新本身没有披露任何付费方、价格或用户规模，时间窗口无法从现有材料判断。
 
-**「能不能做成产品」** 直接照搬做不成：语音对话能力绑定在 Claude Code 订阅与 Anthropic 平台上，个人开发者无法独立复刻，也不掌握其模型与账号体系。可考虑的间接方向是围绕“语音驱动编码”做外围工具，例如把语音指令转成结构化任务、在本地会话中做语音输入与确认流程的封装，目标用户是习惯用语音口述需求、但需要留痕和复核的开发者；MVP 可以是一个本地脚本或轻量客户端，把语音转写结果整理成可审阅的指令再交给 Claude Code，收费方式为一次性买断或低价订阅。这类工具依赖 Claude Code 的接口与订阅状态，Beta 期间接口可能变动，个人或两三人团队数周可做出原型，但需求是否真实存在，材料中没有证据。
+**「产品机会」** 目标用户是需要在 Codex 中接入自建或第三方模型的中小团队与个人开发者，他们此前的麻烦是手改配置文件、容易写错字段。MVP 可以是一个配置生成与校验工具：输入模型提供方、地址、密钥和模型名，输出可直接粘贴的 Codex 配置片段，并做连通性测试。收费方式可考虑一次性买断或低价订阅。个人开发者约一到两周可做出初版。但该功能本身由官方提供，工具价值取决于配置格式的复杂度和变更频率，目前材料不足以判断需求规模。
 
-**「能不能接单或做服务」** 材料中没有出现企业采购、招聘或社群提问等需求迹象，因此没有可确认的服务需求。若后续有团队想把这套语音工作流接入自己的开发流程，可能的交付物是配置与培训，但当前没有证据支持这一判断。
+**「服务机会」** 可能的需求方是已在使用 Codex 且需要接入内部模型网关的企业团队，交付物为配置部署、接入调试和内部培训。现有材料中没有出现招聘、社群提问或评论区求助等需求迹象，因此无法确认这类服务需求是否真实存在。
 
-**「钱在哪一边」** 付费方是 Anthropic 的 Pro、Max、Ultra、Team 订阅用户，语音对话作为订阅内功能提供，官方未披露该功能的单独定价、使用量或收入数据。公开材料未披露具体商业数据，也没有独立可查的付费证据。
+**「钱在哪一边」** 公开材料未披露具体商业数据：来源内容只有一句功能描述，没有定价、付费客户数、收入或融资信息，也没有独立证据表明有人为“自定义模型接入”付费。可查到的官方文档只说明 Codex 支持通过配置文件的 model\_providers 表指定自定义模型提供方（含内置 ollama、lmstudio），属于免费配置能力，本身不产生收入。
 
-**「风险」** 该功能处于 Beta，能力边界和可用范围可能调整；任何围绕它构建的外围工具都会受 Claude Code 接口变动和订阅政策影响。
-
-**标签**: `#AI编程工具`, `#语音交互`, `#产品更新`, `#生态信息`, `#间接机会`
-
----
-
-<a id="item-ai-opportunity-8"></a>
-### [Gemini Mac 免费开放后台 Computer Use](https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/) ⭐️ 5.0/10
-
-Google 为 Mac 和 Windows 版 Gemini 应用推出四项免费更新：Mac 端 Computer Use 向免费账户开放，可在后台填写网页表单、比较运费报价或编辑照片，同时屏幕和鼠标仍可正常使用；Gemini 还能连接 Apple Mail、Notes、Calendar，并把笔记、CSV 或文件夹转成文档、演示文稿和网页应用。Windows 端新增 Alt+G 迷你聊天和共享窗口功能。能力边界上，文件夹访问在部分区域受限，Computer Use 英文版仅限美国、印度、日本、韩国。
-
-telegram · zaihuapd · 12月16日 05:43
-
-**「为什么是现在」** 平台把“桌面端 AI 代理操作应用和网页表单”从付费能力变成免费默认能力，这是对个人开发者最直接的变化：原本需要自己搭浏览器自动化或桌面脚本的场景，现在被系统级功能覆盖。时间窗口无法从现有材料判断，文中没有给出后续收费或功能扩展计划。
-
-**「能不能做成产品」** 直接做“桌面自动化代理”这个产品做不成，Google 已免费提供同类能力，且 Computer Use 仅限美印日韩英文版，个人开发者无法在覆盖面上竞争。可考虑的窄口是围绕 Gemini 的模板与工作流：面向小团队做“笔记/CSV/文件夹 → 文档或网页应用”的可复用模板包，或针对特定行业（如物流比价、电商表单填写）预置提示词与操作脚本，以一次性买断或低价订阅收费。MVP 可以是一组模板加一份操作说明，两三人一周内能出，但需求是否真实存在、用户是否愿意为免费功能的封装付费，材料中没有证据。
-
-**「能不能接单做服务」** 可能有轻量服务需求：帮中小企业或团队把 Gemini 接入 Apple Mail/Notes/Calendar，或把现有表格、文件夹批量转成文档和网页应用，交付物是配置、模板和一次培训。但材料中没有出现招聘、社群提问或评论区求助等需求迹象，这类需求目前只能推测，不能当作已存在的市场。
-
-**「钱在哪一边」** 公开材料未披露具体商业数据：文中没有价格、收入、付费客户数或用户规模，只有“免费开放”这一事实。可确认的只有 Google 在补贴桌面端使用量，付费方是谁、钱从哪来均无信息。
-
-**「风险」** 最大风险是平台继续免费扩张：Google 已把 Computer Use 免费化，后续很可能把模板、连接器、区域限制一并放开，围绕它做的封装型工具会被直接覆盖。此外 Computer Use 英文版仅限美印日韩、文件夹访问部分区域受限，区域限制会直接影响可服务的客户范围。
-
-**标签**: `#AI代理`, `#桌面自动化`, `#Google Gemini`, `#生态更新`, `#变现路径不清晰`
-
----
-
-<a id="item-ai-opportunity-9"></a>
-### [字节发布 Seedance 2.6](https://mp.weixin.qq.com/s/KNI7nlQ8jEwN5Q1_qqXcXA) ⭐️ 5.0/10
-
-字节跳动旗下火山引擎在 2026 火山引擎原动力大会上发布视频生成模型 Seedance 2.6，提供旗舰版和 Flash 版两个版本，API 将于近期上线。官方将其定位为“能力覆盖最全面、表现最均衡的新一代 SOTA 视频生成模型”，但公开材料未披露具体能力参数、定价、使用量或付费客户数。火山引擎同时透露 Seedance 3.0 即将上线。
-
-telegram · zaihuapd · 12月16日 06:28
-
-**「为什么是现在」** 火山引擎在 2026 原动力大会上发布 Seedance 2.6，并称 API 将于近期上线，同时预告 Seedance 3.0 即将上线。这意味着 2.6 的 API 窗口可能很短，个人开发者若想基于它做集成，需要等 API 正式开放后再评估。现有材料未披露定价、限流或能力边界，时间窗口无法从现有材料判断。
-
-**「能不能做成产品」** 目前做不成独立产品：Seedance 2.6 的 API 尚未上线，定价、并发限制、商用授权条款均未披露，无法估算单条视频成本，也就无法设计收费模型。可做的方向是等 API 上线后，面向短视频电商、广告素材、口播视频等场景做“批量生成 + 模板化”的轻量工具，目标用户是中小商家和内容团队，按生成条数或月订阅收费，两三人团队在 API 稳定后约 2-4 周可出 MVP。但这条路径高度依赖火山引擎的定价与配额政策，且官方已预告 Seedance 3.0 即将上线，2.6 的窗口期可能很短。
-
-**「能不能接单做服务」** 现有材料中没有出现服务需求迹象：没有评论区提问、招聘信息或客户采购信号。API 未上线前也无法交付任何基于 Seedance 2.6 的集成或定制工作。若后续 API 开放，可能出现的需求是帮企业把视频生成接入现有内容生产流程，但这属于推测，当前无证据支持。
-
-**「商业信号」** 公开材料未披露 Seedance 2.6 的定价、付费客户数或使用量，官方仅说明提供旗舰版与 Flash 版、API 近期上线。外部检索显示已有第三方站点以“免费/无需登录”名义提供 Seedance 2.5/2.0 生成服务，其中 seeddance.io 自称通过字节跳动 API 生成，但这类站点多为引流或转售，不能作为官方定价或付费规模的证据。
-
-**「风险」** 官方已预告 Seedance 3.0 即将上线，基于 2.6 搭建的工具可能在上线后很快面临版本迭代；同时 API 定价与商用条款未披露，成本结构不确定。
+**「风险」** 官方图形界面本身会覆盖大部分手动配置需求，配置生成类工具的生存空间可能被压缩；同时该功能的具体支持范围和后续变更未披露，围绕它做的工具可能随官方更新失效。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://seedance2-5.com/">Seedance 2 .5 Free AI Video Generator | 30s Controllable Video</a></li>
-<li><a href="https://www.seedance.tv/">Free Seedance AI Video Generator — 2.5 &amp; 2.0 | Seedance TV</a></li>
-<li><a href="https://www.seeddance.io/">Seedance AI Video Generator: Free, No Login, Unlimited 2.5/2.0</a></li>
+<li>Advanced Configuration | ChatGPT Learn</li>
+<li>Codex config.toml (2026): Add Any Custom Provider in 6 Lines (OpenRouter, Azure, Ollama, DeepSeek)</li>
+<li>Codex Custom Model Providers: GLM-5.3, Mistral and Ollama</li>
+<li><a href="https://learn.chatgpt.com/docs/config-file/config-advanced">Advanced Configuration | ChatGPT Learn</a></li>
+<li><a href="https://codexinsider.com/config/model-provider/">model_provider — Codex config — Codex Insider</a></li>
 
 </ul>
 </details>
 
-**标签**: `#视频生成`, `#模型发布`, `#API生态`, `#字节跳动`, `#生态信息`
+**标签**: `#AI工具更新`, `#Codex`, `#自定义模型`, `#生态信息`, `#间接机会`
 
 ---
